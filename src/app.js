@@ -10,6 +10,8 @@ dotenv.config();
 import './database/index.js';
 
 import express from 'express';
+import cors from 'cors';
+import helmet from 'helmet';
 
 import homeRoutes from './routes/homeRoutes.js';
 import userRoutes from './routes/userRoutes.js';
@@ -17,6 +19,20 @@ import tokenRoutes from './routes/tokenRoutes.js';
 import alunoRoutes from './routes/alunoRoutes.js';
 import fotoRoutes from './routes/fotoRoutes.js';
 
+const whiteList = [
+  'http://34.95.174.104',
+  'http://localhost:3000',
+];
+
+const corsOptions = {
+  origin: function (origin, callback) {
+    if(whiteList.indexOf(origin) !== -1 || !origin) {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
+};
 class App {
   constructor() {
     this.app = express();
@@ -25,6 +41,8 @@ class App {
   }
 
   middlewares() {
+    this.app.use(cors(corsOptions));
+    this.app.use(helmet());
     this.app.use(express.urlencoded({ extended: true }));
     this.app.use(express.json());
     this.app.use('/images/', express.static(resolve(__dirname, '..', 'uploads', 'images')));
