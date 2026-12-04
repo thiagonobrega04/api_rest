@@ -20,16 +20,16 @@ var _alunoRoutesjs = require('./routes/alunoRoutes.js'); var _alunoRoutesjs2 = _
 var _fotoRoutesjs = require('./routes/fotoRoutes.js'); var _fotoRoutesjs2 = _interopRequireDefault(_fotoRoutesjs);
 
 const whiteList = [
-  'http://34.95.174.104',
-  'http://localhost:3000',
+  "http://localhost:3000",
+  ...(process.env.CORS_ORIGINS ? process.env.CORS_ORIGINS.split(",") : []),
 ];
 
 const corsOptions = {
   origin: function (origin, callback) {
-    if(whiteList.indexOf(origin) !== -1 || !origin) {
+    if (whiteList.indexOf(origin) !== -1 || !origin) {
       callback(null, true);
     } else {
-      callback(new Error('Not allowed by CORS'));
+      callback(new Error("Not allowed by CORS"));
     }
   },
 };
@@ -45,17 +45,19 @@ class App {
     this.app.use(_helmet2.default.call(void 0, ));
     this.app.use(_express2.default.urlencoded({ extended: true }));
     this.app.use(_express2.default.json());
-    this.app.use('/images/', _express2.default.static(_path.resolve.call(void 0, __dirname, '..', 'uploads', 'images')));
+    this.app.use(
+      "/images/",
+      _express2.default.static(_path.resolve.call(void 0, __dirname, "..", "uploads", "images")),
+    );
   }
 
   routes() {
-    this.app.use('/', _homeRoutesjs2.default);
-    this.app.use('/users', _userRoutesjs2.default);
-    this.app.use('/tokens', _tokenRoutesjs2.default);
-    this.app.use('/alunos', _alunoRoutesjs2.default);
-    this.app.use('/fotos', _fotoRoutesjs2.default);
+    this.app.use("/", _homeRoutesjs2.default);
+    this.app.use("/users", _userRoutesjs2.default);
+    this.app.use("/tokens", _tokenRoutesjs2.default);
+    this.app.use("/alunos", _alunoRoutesjs2.default);
+    this.app.use("/fotos", _fotoRoutesjs2.default);
   }
 }
-
 
 exports. default = new App().app;
