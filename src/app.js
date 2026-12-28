@@ -19,6 +19,8 @@ import tokenRoutes from "./routes/tokenRoutes.js";
 import alunoRoutes from "./routes/alunoRoutes.js";
 import fotoRoutes from "./routes/fotoRoutes.js";
 
+import HomeController from "./controllers/HomeController.js";
+
 const whiteList = [
   "http://localhost:3000",
   ...(process.env.CORS_ORIGINS ? process.env.CORS_ORIGINS.split(",") : []),
@@ -36,6 +38,7 @@ const corsOptions = {
 class App {
   constructor() {
     this.app = express();
+    this.app.get("/health", HomeController.health);
     this.middlewares();
     this.routes();
   }
